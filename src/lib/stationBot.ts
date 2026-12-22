@@ -1,4 +1,4 @@
-import { profile, resumeUrl } from '../data/profile'
+import { emailLink, profile, resumeUrl } from '../data/profile'
 import { projects } from '../data/projects'
 import { certifications, experience, hackathons } from '../data/experience'
 import { skillGroups } from '../data/skills'
@@ -98,7 +98,7 @@ const hacks = (): Reply => ({
 const contact = (): Reply => ({
   text: `The fastest way to reach ${profile.shortName} is email: ${profile.email}. GitHub and LinkedIn are linked below, and the resume is one click away.`,
   links: [
-    { label: 'Email', url: `mailto:${profile.email}` },
+    { label: 'Email', url: emailLink() },
     ...profile.links.filter((l) => l.label !== 'Email').map((l) => ({ label: l.label, url: l.href })),
     { label: 'Resume (PDF)', url: resumeUrl },
   ],
@@ -135,7 +135,7 @@ const game = (): Reply => ({
 const hire = (): Reply => ({
   text: `For roles, internships or collaborations, email ${profile.email} directly: that reaches ${profile.shortName} fastest. The resume has the full picture.`,
   links: [
-    { label: 'Email', url: `mailto:${profile.email}` },
+    { label: 'Email', url: emailLink() },
     { label: 'Resume (PDF)', url: resumeUrl },
   ],
 })

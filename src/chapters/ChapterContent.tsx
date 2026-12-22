@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { profile, modelCredits, resumeUrl } from '../data/profile'
+import { emailLink, profile, modelCredits, resumeUrl } from '../data/profile'
 import { skillGroups } from '../data/skills'
 import { projects } from '../data/projects'
 import { certifications, experience, hackathons } from '../data/experience'
@@ -334,14 +334,16 @@ function ContactContent() {
       sound.blip(880)
       setTimeout(() => setCopied(false), 2000)
     } catch {
-      window.location.href = `mailto:${profile.email}`
+      window.open(emailLink(), '_blank', 'noopener')
     }
   }
   return (
     <div className="mt-10 flex flex-col items-center gap-8">
       <div className="flex flex-wrap items-center justify-center gap-3">
         <a
-          href={`mailto:${profile.email}`}
+          href={emailLink()}
+          target="_blank"
+          rel="noreferrer"
           className="rounded-full bg-flare px-6 py-3 text-xs font-semibold tracking-[0.2em] text-void uppercase transition-transform hover:scale-105"
         >
           Send a transmission

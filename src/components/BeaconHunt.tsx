@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { BEACON_COUNT, beacons, reward, useBeacons } from '../lib/beacons'
 import { chapters } from '../data/chapters'
-import { profile } from '../data/profile'
+import { emailLink, profile } from '../data/profile'
 import { sound } from '../lib/sound'
 
 /** Header tracker: "◇ 3/8". Opens a small panel with the rules and progress. */
@@ -204,7 +204,9 @@ export function BeaconHuntOverlay({ entered }: { entered: boolean }) {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <a
-              href={`mailto:${profile.email}?subject=${encodeURIComponent('Destroyed all 8 drones')}`}
+              href={emailLink('Destroyed all 8 drones')}
+              target="_blank"
+              rel="noreferrer"
               className="rounded-full bg-flare px-6 py-3 text-[11px] font-semibold tracking-[0.2em] text-void uppercase transition-transform hover:scale-105"
             >
               Send a transmission
@@ -221,7 +223,9 @@ export function BeaconHuntOverlay({ entered }: { entered: boolean }) {
           <p className="mt-6 text-[11px] tracking-[0.2em] text-dim uppercase">
             Or write to{' '}
             <a
-              href={`mailto:${profile.email}`}
+              href={emailLink('Destroyed all 8 drones')}
+              target="_blank"
+              rel="noreferrer"
               className="text-ink normal-case tracking-normal underline decoration-line underline-offset-4 transition-colors select-all hover:text-flare hover:decoration-flare"
             >
               {profile.email}

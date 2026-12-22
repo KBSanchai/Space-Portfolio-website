@@ -1,11 +1,24 @@
 // Personal details, from the resume. The phone number is left out on purpose:
 // a public site gets scraped, and email + LinkedIn are enough to reach you.
+const EMAIL = 'kbsanchai12@gmail.com'
+
+/**
+ * Link that starts an email to Sanchai. It opens Gmail's compose window in a new
+ * tab: a plain mailto: link does nothing for the many visitors whose computer has
+ * no email app set up (the address is always shown on screen as well).
+ */
+export function emailLink(subject?: string) {
+  const q = new URLSearchParams({ view: 'cm', fs: '1', to: EMAIL })
+  if (subject) q.set('su', subject)
+  return `https://mail.google.com/mail/?${q}`
+}
+
 export const profile = {
   name: 'Sanchai K B',
   shortName: 'Sanchai',
   role: 'AI & Full-Stack Developer',
   location: 'Chennai, India',
-  email: 'kbsanchai12@gmail.com',
+  email: EMAIL,
   intro:
     'Computer Science (AI & ML) student at SRM Institute of Science and Technology. I build AI products that run where the data lives — local LLMs, computer vision and full-stack apps that ship.',
   about: [
@@ -25,7 +38,7 @@ export const profile = {
     { value: '4', label: 'Hackathons' },
   ],
   links: [
-    { label: 'Email', href: 'mailto:kbsanchai12@gmail.com' },
+    { label: 'Email', href: emailLink() },
     { label: 'GitHub', href: 'https://github.com/KBSanchai' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sanchaikb' },
   ],
