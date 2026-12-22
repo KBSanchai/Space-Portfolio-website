@@ -217,6 +217,16 @@ export function BeaconHuntOverlay({ entered }: { entered: boolean }) {
               Keep exploring
             </button>
           </div>
+          {/* The address in plain sight, for visitors without an email app to open. */}
+          <p className="mt-6 text-[11px] tracking-[0.2em] text-dim uppercase">
+            Or write to{' '}
+            <a
+              href={`mailto:${profile.email}`}
+              className="text-ink normal-case tracking-normal underline decoration-line underline-offset-4 transition-colors select-all hover:text-flare hover:decoration-flare"
+            >
+              {profile.email}
+            </a>
+          </p>
         </div>
       </dialog>
     </>
