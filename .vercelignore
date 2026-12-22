@@ -1,0 +1,10 @@
+# Never uploaded to Vercel: the raw source models (only the optimized copies in
+# public/models ship), local tooling and build output (Vercel builds its own).
+space 3d model
+node_modules
+dist
+.claude
+scripts
+tsconfig.tsbuildinfo
+netlify.toml
+*.local

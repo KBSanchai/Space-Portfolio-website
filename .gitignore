@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules
+dist
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# Local environment and secrets (Vercel writes a token to .env.local)
+.env
+.env.*
+*.local
+
+# Vercel link data
+.vercel
+
+# Raw source models (281 MB, some files too big for GitHub). The optimized,
+# web-ready copies in public/models are what the site uses.
+space 3d model/
+
+# Local editor / assistant tooling
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
