@@ -256,3 +256,9 @@ body.cinematic .scene-label { opacity: 0 !important; }
 [data-scene='off'] [data-needs-3d] {
   display: none !important;
 }
+
+/* Scan mode: on phones the text covers the worlds, so it steps back during a scan. */
+main { transition: opacity 0.4s ease; }
+@media (width < 64rem) {
+  [data-scanning] main { opacity: 0.08; pointer-events: none; }
+}

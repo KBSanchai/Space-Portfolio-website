@@ -13,6 +13,7 @@ import { SpaceRocks } from './SpaceRocks'
 import { Beacons } from './Beacons'
 import { UfoReward } from './UfoReward'
 import { StationHail } from './StationHail'
+import { ScanProbe } from './ScanProbe'
 import { projects } from '../data/projects'
 import { scrollState } from '../lib/scrollState'
 
@@ -117,6 +118,26 @@ export function Worlds({ reducedMotion, late }: Props) {
     [],
   )
 
+  // Scan mode: the world to scan in each chapter.
+  const scanTargets = useMemo(
+    () => [
+      {
+        position: spots.mecha.clone().add(new THREE.Vector3(0, 6.5, 0)),
+        // On narrow screens the mech steps in closer (see Hover).
+        portrait: spots.mecha.clone().add(new THREE.Vector3(-9, 5.2, -4.35)),
+        radius: 8,
+      },
+      { position: spots.fire, radius: 14 },
+      { position: spots.home, radius: 15 },
+      { position: spots.nebula, radius: 6 },
+      { position: spots.system, radius: 13 },
+      { position: spots.living, radius: 14.5 },
+      { position: spots.constellation, radius: 16 },
+      { position: spots.blackHole, radius: 40 },
+    ],
+    [spots],
+  )
+
   // Plants grow as the ship approaches the Living Planet chapter;
   // the black hole emerges over the last chapter and a half.
   const growth = useMemo(() => ({ value: 0 }), [])
@@ -129,6 +150,8 @@ export function Worlds({ reducedMotion, late }: Props) {
 
   return (
     <>
+      <ScanProbe targets={scanTargets} reducedMotion={reducedMotion} />
+
       {/* 00 Launch — the mech standing guard beside the ship */}
       <group position={spots.mecha} rotation={[0, -0.45, 0]}>
         <Suspense fallback={null}>

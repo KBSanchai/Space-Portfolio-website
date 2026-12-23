@@ -22,6 +22,7 @@ import { cinema } from './lib/cinema'
 import { collapse } from './lib/collapse'
 import { CinemaOverlay } from './components/CinemaOverlay'
 import { StationChat } from './components/StationChat'
+import { ScanMode } from './components/ScanMode'
 
 
 export default function App() {
@@ -245,6 +246,7 @@ export default function App() {
         <Header soundOn={soundOn} onToggleSound={toggleSound} onHome={() => goTo(0)} />
         <ChapterNav active={active} onSelect={goTo} />
         <Telemetry />
+        {scene3d && <ScanMode />}
 
         {/* Scroll hint */}
         <div

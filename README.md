@@ -11,6 +11,7 @@ A portfolio told as one flight through a small universe. Scroll, and a spaceship
 - **Scroll-driven flight**: eight chapters, each a stop on the ship's path (about, skills, projects, internships, achievements, contact).
 - **Project moons**: click a moon (or the list) to open that project's dossier.
 - **Drone hunt**: eight hostile drones hide along the route. Destroy them all and something comes out of the black hole.
+- **Scan mode**: hold S (or tap Scan) to read each world's part of a fictional story.
 - **Black-hole collapse**: click the black hole for a cinematic that swallows the universe and starts the journey again.
 - **Station AI**: a chatbot that answers questions about the projects, skills and experience. It runs entirely in the browser and needs no API key.
 - **Works everywhere**: phone, tablet and desktop layouts. If WebGL isn't available, a lightweight text version shows (force it with `?no3d`). There's also a no-JavaScript summary, and reduced motion is respected.
