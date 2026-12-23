@@ -198,6 +198,27 @@ function skillAnswer(q: string): Reply | null {
   }
 }
 
+// Words that can follow "who is" / "about" and still mean Sanchai or this site.
+const SELF_WORDS = new Set(
+  `sanchai k b kb he she they him her them his their this that the a an of is are was s do does did you your yourself
+  me us we i can could would please tell say know more something anything everything all give introduce who whos what about
+  background summary bio profile person guy man woman human owner creator author maker developer dev engineer designer student
+  candidate portfolio site website page behind here made built created really exactly just and to for in on with some
+  quick short brief overview story ai full-stack full stack`.split(/\s+/),
+)
+
+/** The subject of "who is Leo?" when it isn't Sanchai, else null. */
+function stranger(q: string): string | null {
+  if (/\bsanchai\b/.test(q)) return null
+  const rest = q.replace(/['\u2019]s\b/g, '').split(/\s+/).filter((w) => w && !SELF_WORDS.has(w))
+  return rest.length ? rest.slice(0, 4).join(' ') : null
+}
+
+const unknown = (name: string): Reply => ({
+  text: `I have no record of "${name}" in this station's logs. I only carry data about ${profile.shortName} and this site.`,
+  chips: GREETING.chips,
+})
+
 export function answer(question: string): Reply {
   const q = ` ${lower(question).replace(/[?!.,]/g, ' ').replace(/\s+/g, ' ')} `
   if (!q.trim()) return FALLBACK
@@ -231,5 +252,10 @@ export function answer(question: string): Reply {
   // A named technology beats a generic topic ("does he know docker" → skill).
   const skill = skillAnswer(q)
   if (skill && (!best || bestScore <= 1 || best.answer === skills)) return skill
+  // "Who is Leo?" only matched on "who": don't answer with Sanchai's bio.
+  if (best?.answer === about) {
+    const name = stranger(q)
+    if (name) return unknown(name)
+  }
   return best ? best.answer() : skill ?? FALLBACK
 }

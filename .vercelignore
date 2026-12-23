@@ -8,3 +8,6 @@ scripts
 tsconfig.tsbuildinfo
 netlify.toml
 *.local
+
+# Blender source and renders, not part of the site.
+blender
