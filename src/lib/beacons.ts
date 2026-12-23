@@ -16,6 +16,7 @@ function load(): number[] {
 }
 
 let found: ReadonlySet<number> = new Set(load())
+let epoch = 0
 const subs = new Set<() => void>()
 const emit = () => subs.forEach((f) => f())
 const save = () => {
@@ -35,8 +36,11 @@ export const beacons = {
     save()
     emit()
   },
+  /** Counts resets, so destroyed drones are rebuilt from scratch. */
+  epoch: () => epoch,
   reset() {
     found = new Set()
+    epoch++
     save()
     emit()
   },
@@ -49,6 +53,7 @@ export const beacons = {
 }
 
 export const useBeacons = () => useSyncExternalStore(beacons.subscribe, beacons.get)
+export const useBeaconEpoch = () => useSyncExternalStore(beacons.subscribe, beacons.epoch)
 
 // The Beacon Hunt reward (the UFO) summoning.
 //   request(): someone wants to see it (last beacon found, or "Summon again").

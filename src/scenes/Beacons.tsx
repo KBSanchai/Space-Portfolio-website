@@ -4,7 +4,7 @@ import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { glowTexture } from './Constellation'
 import { Model } from './Model'
-import { beacons, useBeacons } from '../lib/beacons'
+import { beacons, useBeaconEpoch, useBeacons } from '../lib/beacons'
 import { sound } from '../lib/sound'
 import { cinema } from '../lib/cinema'
 
@@ -420,10 +420,12 @@ const _o = new THREE.Object3D()
 
 /** All drones; `positions[i]` belongs to chapter i. */
 export function Beacons({ positions, reducedMotion }: { positions: THREE.Vector3[]; reducedMotion: boolean }) {
+  // A reset rebuilds every drone (one destroyed this visit would stay a wreck).
+  const epoch = useBeaconEpoch()
   return (
     <>
       {positions.map((p, i) => (
-        <Drone key={i} index={i} position={p} reducedMotion={reducedMotion} />
+        <Drone key={`${epoch}-${i}`} index={i} position={p} reducedMotion={reducedMotion} />
       ))}
     </>
   )
