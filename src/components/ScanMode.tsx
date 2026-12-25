@@ -2,17 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { SCAN_COUNT, SCAN_MS, scan, useScan } from '../lib/scan'
 import { ending, scans } from '../data/scans'
 import { chapters } from '../data/chapters'
-import { cinema } from '../lib/cinema'
+import { cinema, keysBusy } from '../lib/cinema'
 import { scrollState } from '../lib/scrollState'
 import { sound } from '../lib/sound'
 
 const here = () => Math.round(scrollState.progress * (SCAN_COUNT - 1))
-
-/** Keys shouldn't scan while typing, or behind a dialog, popup or cinematic. */
-const busy = (t: EventTarget | null) =>
-  cinema.get().active ||
-  !!document.querySelector('dialog[open], :popover-open') ||
-  (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))
 
 function begin() {
   sound.blip(420)
@@ -33,7 +27,7 @@ export function ScanMode() {
     const down = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && scan.get().phase !== 'idle') return scan.close()
       if (e.key.toLowerCase() !== 's' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
-      if (root.current?.closest('[inert]') || busy(e.target)) return
+      if (root.current?.closest('[inert]') || keysBusy(e.target)) return
       if (scan.get().phase === 'done') scan.close()
       else begin()
     }
@@ -195,6 +189,7 @@ export function ScanMode() {
       {phase !== 'done' && (
         <button
           type="button"
+          data-tour="scan"
           onClick={() => (phase === 'idle' ? begin() : scan.close())}
           aria-label={phase === 'idle' ? `Scan this world. ${found.size} of ${SCAN_COUNT} scanned` : 'Cancel scan'}
           aria-keyshortcuts="S"

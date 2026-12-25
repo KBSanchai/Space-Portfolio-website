@@ -341,6 +341,7 @@ function ContactContent() {
     <div className="mt-10 flex flex-col items-center gap-8">
       <div className="flex flex-wrap items-center justify-center gap-3">
         <a
+          data-tour="contact"
           href={emailLink()}
           target="_blank"
           rel="noreferrer"

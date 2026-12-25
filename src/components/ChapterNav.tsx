@@ -11,7 +11,7 @@ export function ChapterNav({ active, onSelect }: Props) {
   return (
     <>
       {/* Desktop: vertical chapter list on the left */}
-      <nav aria-label="Chapters" className="fixed top-1/2 left-8 z-30 hidden -translate-y-1/2 lg:block">
+      <nav data-tour="chapters" aria-label="Chapters" className="fixed top-1/2 left-8 z-30 hidden -translate-y-1/2 lg:block">
         <ol className="flex flex-col gap-3">
           {chapters.map((c, i) => {
             const isActive = i === active
@@ -50,7 +50,7 @@ export function ChapterNav({ active, onSelect }: Props) {
       </nav>
 
       {/* Mobile: current chapter + progress ticks at the bottom */}
-      <div className="fixed inset-x-4 bottom-4 z-30 lg:hidden" aria-hidden="true">
+      <div data-tour="chapters" className="fixed inset-x-4 bottom-4 z-30 lg:hidden" aria-hidden="true">
         <div className="mb-2 flex justify-between text-[10px] tracking-[0.2em] uppercase">
           <span className="text-flare">{pad(active)}</span>
           <span className="text-ink">{chapters[active].title}</span>

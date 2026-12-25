@@ -12,7 +12,11 @@ A portfolio told as one flight through a small universe. Scroll, and a spaceship
 - **Project moons**: click a moon (or the list) to open that project's dossier.
 - **Drone hunt**: eight hostile drones hide along the route. Destroy them all and something comes out of the black hole.
 - **Scan mode**: hold S (or tap Scan) to read each world's part of a fictional story.
+- **Bend spacetime**: press G (or tap ▦) for a grid that sinks under the planets, then click to drop stars on it and watch rocks curve around them.
+- **Warp map**: press M (or tap Map) for a star chart of every chapter, and pick one to open a wormhole to it (Esc or Skip cuts the trip short). The wormhole is modelled and its clouds rendered in Blender.
+- **Ship terminal**: press T and explore by typing (`help`, `projects`, `warp mars`, plus a few secrets).
 - **Black-hole collapse**: click the black hole for a cinematic that swallows the universe and starts the journey again.
+- **Rivet, the guide robot**: click it (or press H) for a tour. It flies to each control and world, lights it up and explains it. It also answers typed questions.
 - **Station AI**: a chatbot that answers questions about the projects, skills and experience. It runs entirely in the browser and needs no API key.
 - **Works everywhere**: phone, tablet and desktop layouts. If WebGL isn't available, a lightweight text version shows (force it with `?no3d`). There's also a no-JavaScript summary, and reduced motion is respected.
 

@@ -27,7 +27,7 @@ export const stationChat = {
 type Message = { from: 'bot' | 'you'; reply: Reply; id: number }
 
 /** Bot text appears as if transmitted, a few characters at a time. */
-function Transmission({ text, onDone }: { text: string; onDone: () => void }) {
+export function Transmission({ text, onDone }: { text: string; onDone: () => void }) {
   const [n, setN] = useState(0)
   const done = useRef(onDone)
   done.current = onDone

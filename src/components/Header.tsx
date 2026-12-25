@@ -27,6 +27,7 @@ export function Header({ soundOn, onToggleSound, onHome }: Props) {
 
       <div className="flex items-center gap-4 sm:gap-8">
       <a
+        data-tour="resume"
         href={resumeUrl}
         target="_blank"
         rel="noopener"
@@ -40,6 +41,7 @@ export function Header({ soundOn, onToggleSound, onHome }: Props) {
         <BeaconTracker />
       </span>
       <button
+        data-tour="sound"
         onClick={onToggleSound}
         className="flex items-center gap-2 text-[11px] tracking-[0.2em] whitespace-nowrap uppercase sm:gap-3 sm:tracking-[0.25em]"
         aria-pressed={soundOn}

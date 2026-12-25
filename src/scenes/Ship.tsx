@@ -23,8 +23,9 @@ const trailFragment = /* glsl */ `
   varying vec2 vUv;
   void main() {
     // vUv.y: 1 at the nozzle, 0 at the far end. vUv.x: across the beam.
-    float along = vUv.y;
-    float across = 1.0 - abs(vUv.x * 2.0 - 1.0);
+    // Clamped: smoothed edges can land just outside 0..1, and pow() of a negative is black.
+    float along = max(vUv.y, 0.0);
+    float across = max(1.0 - abs(vUv.x * 2.0 - 1.0), 0.0);
     float core = pow(across, 6.0);
     float soft = pow(across, 1.8);
     float fade = pow(along, 1.4);

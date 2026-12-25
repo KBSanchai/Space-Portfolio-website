@@ -262,3 +262,58 @@ main { transition: opacity 0.4s ease; }
 @media (width < 64rem) {
   [data-scanning] main { opacity: 0.08; pointer-events: none; }
 }
+
+/* Rivet, the guide robot */
+.guide-bot { background: radial-gradient(closest-side, rgba(94, 242, 255, 0.16), transparent); transition: transform 0.3s; }
+.guide-bot:hover { transform: scale(1.08); }
+.guide-panel, .guide-hint { animation: guide-in 0.3s ease-out; }
+@keyframes guide-in { from { opacity: 0; transform: translateY(10px); } }
+/* On tour: a light on the thing it's explaining, and the rest dimmed */
+.guide-bot.is-touring { z-index: 36; }
+.guide-bot.is-touring > span:last-child { visibility: hidden; }
+.guide-light { box-shadow: 0 0 0 2px #5ef2ff, 0 0 24px 4px rgba(94, 242, 255, 0.45), 0 0 0 200vmax rgba(4, 5, 10, 0.6); transition: opacity 0.3s; }
+@media (width < 64rem) { [data-touring='scene'] main { opacity: 0.06; pointer-events: none; } }
+[data-scanning] .guide, [data-warping] .guide, body.cinematic .guide { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .guide-panel, .guide-hint { animation: none; } .guide-bot { transition: none; } }
+
+/* Bend spacetime: the note shows, then gets out of the way. On small screens
+   the page text would cover the grid, so it steps back. */
+.spacetime-note { animation: spacetime-note 8s forwards; }
+@keyframes spacetime-note { 0%, 100% { opacity: 0; } 6%, 88% { opacity: 1; } }
+@media (width < 64rem) { [data-spacetime] main { opacity: 0.12; pointer-events: none; } }
+
+/* Warp map: the chart fades in; during a jump the page text clears the view */
+.warp-map[open], .ship-terminal[open] { animation: fade-in 0.35s ease-out; }
+.warp-map .warp-stop { animation: dossier-content 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes warp-here { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+.warp-here { animation: warp-here 1.8s ease-out infinite; }
+[data-warping] main,
+[data-warping] [data-hud] { opacity: 0; pointer-events: none; }
+[data-warping] .hunt-hint,
+[data-warping] .scene-label { opacity: 0 !important; }
+[data-warping] .letterbox { transform: translateY(0); }
+.warp-skip {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(5.5vh - 1.375rem);
+  z-index: 45;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #e9e4d8;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s 0.5s;
+}
+/* Phones: the caption fills the bottom bar, so Skip goes in the top one. */
+@media (max-width: 639px) { .warp-skip { top: calc(5.5vh - 1.375rem); bottom: auto; } }
+[data-warping] .warp-skip { opacity: 0.75; visibility: visible; }
+[data-warping] .warp-skip:hover { opacity: 1; }
+/* The scan card needs the phone button's corner */
+[data-scanning] .warp-button { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .warp-map[open], .ship-terminal[open], .warp-map .warp-stop { animation: none; }
+  .warp-here { display: none; }
+}

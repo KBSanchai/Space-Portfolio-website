@@ -28,7 +28,8 @@ $models = @(
   @('theia_prime_f_-_the_black_hole.glb',    'black-hole.glb',   1024, 1,    0,     ''),
   @('space_station.glb',                     'station.glb',      1024, 1,    0,     ''),
   @('ufo_flying_saucer_spaceship_ovni.glb',  'ufo.glb',          512,  0.15, 0.01,  ''),
-  @('scifi_drone.glb',                       'drone.glb',        512,  0.5,  0.005, '')
+  @('scifi_drone.glb',                       'drone.glb',        512,  0.5,  0.005, ''),
+  @('space_maintenance_robot.glb',           'guide-robot.glb',  512,  0.25, 0.004, '')
 )
 
 foreach ($m in $models) {

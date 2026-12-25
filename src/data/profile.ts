@@ -58,5 +58,6 @@ export const modelCredits = [
   'Space station — boxgizmo',
   'UFO flying saucer — BlackHawk0512',
   'SciFi Drone — Badge 3D Art',
+  'Space maintenance robot — norbyscook (CC BY 4.0)',
   'Theia Prime F black hole — ADITYA 3D (CC BY 4.0)',
 ]

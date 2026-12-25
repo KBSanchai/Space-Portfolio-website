@@ -12,8 +12,10 @@ import { Sun } from './Sun'
 import { FADE_FAR, FADE_NEAR, SUN_DIR } from './lighting'
 import { SceneEnvironment } from './Environment'
 import { preloadLateModels, preloadLaunchModels } from './Model'
+import { SpacetimeGrid } from './SpacetimeGrid'
 import { Bloom } from './Bloom'
 import { Warp } from './Warp'
+import { Wormhole } from './Wormhole'
 
 // Start downloading the launch-screen models straight away, while the countdown runs.
 preloadLaunchModels()
@@ -77,6 +79,8 @@ export function Universe({ entered, reducedMotion }: Props) {
         </Swallow>
         <Suspense fallback={null}>
           <FlightRig entered={entered} reducedMotion={reducedMotion} />
+          <Wormhole late={entered} />
+          <SpacetimeGrid reducedMotion={reducedMotion} />
         </Suspense>
         {quality >= 1 && <Bloom />}
         <PerformanceMonitor onDecline={lower} flipflops={3} onFallback={() => setQuality(0)} />

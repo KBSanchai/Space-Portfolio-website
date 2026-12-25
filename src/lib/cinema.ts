@@ -73,6 +73,12 @@ export const cinema = {
   },
 }
 
+/** Shortcut keys shouldn't fire while typing, or behind a dialog, popup or cinematic. */
+export const keysBusy = (t: EventTarget | null) =>
+  scene.active ||
+  !!document.querySelector('dialog[open], :popover-open') ||
+  (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))
+
 export function useCinema() {
   return useSyncExternalStore(cinema.subscribe, cinema.get)
 }

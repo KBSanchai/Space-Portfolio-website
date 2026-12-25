@@ -27,6 +27,7 @@ export function BeaconTracker() {
     <>
       <button
         type="button"
+        data-tour="drones"
         popoverTarget="beacon-panel"
         aria-label={`Drone hunt: ${n} of ${BEACON_COUNT} destroyed`}
         className={`flex items-center gap-2 text-[11px] tracking-[0.25em] uppercase transition-transform ${bump ? 'scale-125' : ''}`}
@@ -155,7 +156,7 @@ export function BeaconHuntOverlay({ entered }: { entered: boolean }) {
     <>
       <div
         role="status"
-        className={`pointer-events-none fixed inset-x-0 top-20 z-30 flex justify-center px-4 transition-all duration-700 ${
+        className={`hunt-hint pointer-events-none fixed inset-x-0 top-20 z-30 lg:top-26 flex justify-center px-4 transition-all duration-700 ${
           hint ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
         }`}
       >

@@ -13,6 +13,7 @@ import { SpaceRocks } from './SpaceRocks'
 import { Beacons } from './Beacons'
 import { UfoReward } from './UfoReward'
 import { StationHail } from './StationHail'
+import { TourProbe } from './TourProbe'
 import { ScanProbe } from './ScanProbe'
 import { projects } from '../data/projects'
 import { scrollState } from '../lib/scrollState'
@@ -138,6 +139,18 @@ export function Worlds({ reducedMotion, late }: Props) {
     [spots],
   )
 
+  // Guided tour: what the robot points at.
+  const tourSpots = useMemo(
+    () => ({
+      drone: { position: spots.beacons[0], radius: 4 },
+      crystals: { position: spots.nebula, radius: 11 },
+      moons: { position: spots.moons[2], radius: 4.5 },
+      station: { position: spots.station, radius: 15 },
+      blackHole: { position: spots.blackHole, radius: 52 },
+    }),
+    [spots],
+  )
+
   // Plants grow as the ship approaches the Living Planet chapter;
   // the black hole emerges over the last chapter and a half.
   const growth = useMemo(() => ({ value: 0 }), [])
@@ -150,6 +163,7 @@ export function Worlds({ reducedMotion, late }: Props) {
 
   return (
     <>
+      <TourProbe spots={tourSpots} />
       <ScanProbe targets={scanTargets} reducedMotion={reducedMotion} />
 
       {/* 00 Launch — the mech standing guard beside the ship */}

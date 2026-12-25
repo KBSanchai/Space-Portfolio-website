@@ -7,6 +7,8 @@ import { scrollState } from '../lib/scrollState'
 import { sound } from '../lib/sound'
 import { cinema } from '../lib/cinema'
 import { collapse } from '../lib/collapse'
+import { gravity } from '../lib/gravity'
+import { wormhole } from '../lib/wormhole'
 
 const CHASE_DISTANCE = 17
 const CHASE_HEIGHT = 3.5
@@ -18,6 +20,7 @@ const DISK_NORMAL = new THREE.Vector3(0, 1, 0).applyEuler(new THREE.Euler(0.32, 
 const DIVE_STOP = 140 // how close the dive gets to the centre (outside the disk's edge)
 const BASE_FOV = 55
 const FOV_KICK = 9 // extra degrees of field of view at full speed
+const WARP_KICK = 16 // and more on top during a warp map jump
 
 type Props = { entered: boolean; reducedMotion: boolean }
 
@@ -48,6 +51,7 @@ export function FlightRig({ entered, reducedMotion }: Props) {
       // cinematic state
       focusW: 0,
       zoom: 0,
+      warp: 0,
       focusPt: new THREE.Vector3(),
       finalLook: new THREE.Vector3(),
       hole: new THREE.Vector3(),
@@ -76,6 +80,18 @@ export function FlightRig({ entered, reducedMotion }: Props) {
     // Gentle idle bob so the ship feels alive while parked on a chapter.
     if (!reducedMotion) s.pos.addScaledVector(s.up, Math.sin(time * 1.2) * 0.12)
 
+    // A wormhole trip carries the ship and camera along together, on top of the
+    // normal flight (added last, so the smoothing below doesn't lag behind it).
+    const w = wormhole.ship
+    if (!wormhole.active()) {
+      w.x = s.pos.x
+      w.y = s.pos.y
+      w.z = s.pos.z
+      w.dx = s.tan.x
+      w.dy = s.tan.y
+      w.dz = s.tan.z
+    }
+
     // --- Ship pose ---
     if (ship.current) {
       ship.current.position.copy(s.pos)
@@ -95,10 +111,21 @@ export function FlightRig({ entered, reducedMotion }: Props) {
         ship.current.rotateZ(e * 14)
         ship.current.scale.set(1 - e * 0.95, 1 - e * 0.95, 1 + e * 2.5)
       } else if (ship.current.scale.z !== 1) ship.current.scale.setScalar(1)
+      if (wormhole.active()) {
+        // Pulled along ahead of the camera, drifting and rolling through the tunnel.
+        const d = wormhole.drift
+        ship.current.position
+          .addScaledVector(s.tan, wormhole.push + wormhole.lead)
+          .addScaledVector(s.side, d * 1.6)
+          .addScaledVector(s.up, Math.abs(d) * 0.7)
+        ship.current.rotateZ(wormhole.spin - d * 0.35)
+        const k = wormhole.stretch
+        ship.current.scale.set(1 - k * 0.35, 1 - k * 0.35, 1 + k * 1.6)
+      }
     }
 
     // Engine burn follows scroll speed.
-    const speed = Math.min(Math.abs(scrollState.velocity) / 25, 1)
+    const speed = Math.max(Math.min(Math.abs(scrollState.velocity) / 25, 1), scrollState.warp)
     thrust.value = THREE.MathUtils.damp(thrust.value, entered ? 0.15 + speed * 0.85 : 0.08, 5, dt)
     // Shared, smoothed speed for warp streaks and engine sound.
     scrollState.speed = THREE.MathUtils.damp(scrollState.speed, entered ? speed : 0, 4, dt)
@@ -107,7 +134,8 @@ export function FlightRig({ entered, reducedMotion }: Props) {
     // Speed kick: the field of view widens a little at warp.
     const cam = camera as THREE.PerspectiveCamera
     s.zoom = THREE.MathUtils.damp(s.zoom, reducedMotion ? 0 : cinema.zoom, 1.2, dt)
-    const fov = BASE_FOV + (reducedMotion ? 0 : scrollState.speed * FOV_KICK) - s.zoom
+    s.warp = THREE.MathUtils.damp(s.warp, scrollState.warp, 3, dt)
+    const fov = BASE_FOV + (reducedMotion ? 0 : scrollState.speed * FOV_KICK + s.warp * WARP_KICK + wormhole.fov) - s.zoom
     if (Math.abs(cam.fov - fov) > 0.01) {
       cam.fov = fov
       cam.updateProjectionMatrix()
@@ -166,7 +194,23 @@ export function FlightRig({ entered, reducedMotion }: Props) {
     else s.look.lerp(s.lookTarget, 1 - Math.exp(-6 * dt))
     if (cinema.focus.on) s.focusPt.set(cinema.focus.x, cinema.focus.y, cinema.focus.z)
     s.finalLook.lerpVectors(s.look, s.focusPt, fw)
+    // Narrow screens tip down a little to show the spacetime grid.
+    if (gravity.amount > 0) s.finalLook.addScaledVector(s.up, -5 * gravity.amount * (1 - wide))
+    if (wormhole.active()) {
+      // Low beside the ship while the portal opens; high above it on arrival.
+      const { hero, crane } = wormhole
+      camera.position
+        .addScaledVector(s.tan, wormhole.push + hero * (wide * 13 - 9) - crane * 3)
+        .addScaledVector(s.side, (hero * 7 - crane * 5) * (0.3 + 0.7 * wide))
+        .addScaledVector(s.up, crane * 6 - hero * 5)
+      s.finalLook.addScaledVector(s.tan, wormhole.push)
+      // Down the wormhole, to a point well past the portal so passing it doesn't swing the view.
+      // From the side the view aims nearer, to hold both the ship and the portal.
+      s.focusPt.set(w.x, w.y + 1.5, w.z).addScaledVector(s.tan, 120 - hero * 96)
+      s.finalLook.lerp(s.focusPt, wormhole.aim)
+    }
     camera.lookAt(s.finalLook)
+    if (wormhole.roll) camera.rotateZ(wormhole.roll)
 
     // Camera shake: trauma squared, so small kicks stay subtle and big ones hit hard.
     cinema.shake = Math.max(0, cinema.shake - dt * 1.4)

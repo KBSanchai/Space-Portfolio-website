@@ -36,14 +36,14 @@ export function CinemaOverlay() {
   }, [flashId, flashStrength])
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-40" aria-hidden={!active}>
+    <div className="pointer-events-none fixed inset-0 z-40" aria-hidden={!active && !caption}>
       <div className={`absolute inset-0 bg-black transition-opacity duration-[900ms] ease-in ${black ? 'opacity-100' : 'opacity-0'}`} />
       <div ref={flash} className="absolute inset-0 opacity-0 mix-blend-screen" style={{ background: flashColor }} />
       <div className={`letterbox letterbox-top ${active ? 'is-on' : ''}`} />
       <div className={`letterbox letterbox-bottom ${active ? 'is-on' : ''}`}>
         <p
           role="status"
-          className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-[11px] tracking-[0.45em] text-[#5ef2ff] uppercase sm:text-xs"
+          className="absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 text-center text-[11px] tracking-[0.25em] sm:tracking-[0.45em] text-[#5ef2ff] uppercase sm:text-xs"
         >
           {typed}
           {caption && typed.length < caption.length && <span className="animate-pulse">▍</span>}

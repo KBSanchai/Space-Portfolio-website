@@ -29,6 +29,8 @@ function brownNoise(context: AudioContext) {
   return src
 }
 
+let warpBus: GainNode | null = null // the wormhole's sounds, so they can be cut short
+
 function build() {
   ctx = new AudioContext()
   master = ctx.createGain()
@@ -183,6 +185,76 @@ export const sound = {
     o.connect(g).connect(master)
     o.start(now)
     o.stop(now + 0.65)
+  },
+
+  // Warp jump: wind and a tone that climb for `seconds`, then drop away.
+  // Times are seconds from now: the tear, going in, coming out, the end.
+  warp(tear: number, enter: number, exit: number, end: number) {
+    this.warpStop()
+    if (!enabled || !ctx || !master) return
+    const c = ctx
+    const now = c.currentTime
+    const bus = c.createGain()
+    bus.connect(master)
+    warpBus = bus
+    const stop = now + end + 0.8
+
+    // Wind: gathers, swells through the dive, goes muffled inside, opens up on the way out.
+    const wind = brownNoise(c)
+    const lp = c.createBiquadFilter()
+    const wg = c.createGain()
+    lp.type = 'lowpass'
+    lp.Q.value = 2
+    const freq: [number, number][] = [[0, 90], [tear, 260], [enter - 0.05, 3200], [enter + 0.25, 420], [exit - 0.2, 900], [exit + 0.15, 3600], [end + 0.6, 160]]
+    const gain: [number, number][] = [[0, 0.0001], [tear, 0.35], [enter - 0.05, 1], [enter + 0.25, 0.55], [exit, 0.95], [end + 0.6, 0.0001]]
+    freq.forEach(([t, v], k) => (k ? lp.frequency.exponentialRampToValueAtTime(v, now + t) : lp.frequency.setValueAtTime(v, now)))
+    gain.forEach(([t, v], k) => (k ? wg.gain.exponentialRampToValueAtTime(v, now + t) : wg.gain.setValueAtTime(v, now)))
+    wind.connect(lp).connect(wg).connect(bus)
+    wind.start(now)
+    wind.stop(stop)
+
+    // A tone that climbs until the ship goes in, then again to the way out.
+    const rise = (from: number, to: number, a: number, b: number, level: number) => {
+      const o = c.createOscillator()
+      const g = c.createGain()
+      o.type = 'triangle'
+      o.frequency.setValueAtTime(a, now + from)
+      o.frequency.exponentialRampToValueAtTime(b, now + to)
+      g.gain.setValueAtTime(0.0001, now + from)
+      g.gain.exponentialRampToValueAtTime(level, now + to - 0.05)
+      g.gain.exponentialRampToValueAtTime(0.0001, now + to + 0.15)
+      o.connect(g).connect(bus)
+      o.start(now + from)
+      o.stop(now + to + 0.2)
+    }
+    rise(0, tear, 60, 240, 0.06)
+    rise(tear + 0.2, enter, 80, 640, 0.07)
+    rise(enter + 0.6, exit, 70, 420, 0.06)
+
+    // Deep hits: the tear, going in, coming out.
+    const hit = (at: number, level: number) => {
+      const o = c.createOscillator()
+      const g = c.createGain()
+      o.frequency.setValueAtTime(110, now + at)
+      o.frequency.exponentialRampToValueAtTime(30, now + at + 0.7)
+      g.gain.setValueAtTime(0.0001, now + at)
+      g.gain.exponentialRampToValueAtTime(level, now + at + 0.015)
+      g.gain.exponentialRampToValueAtTime(0.0001, now + at + 1.1)
+      o.connect(g).connect(bus)
+      o.start(now + at)
+      o.stop(now + at + 1.2)
+    }
+    hit(tear, 0.55)
+    hit(enter, 0.4)
+    hit(exit, 0.5)
+  },
+  /** Fade the wormhole out early (skipped, or called off). */
+  warpStop() {
+    if (!warpBus || !ctx) return
+    const bus = warpBus
+    warpBus = null
+    bus.gain.setTargetAtTime(0, ctx.currentTime, 0.15)
+    setTimeout(() => bus.disconnect(), 1200)
   },
 
   // Laser hit on a drone: a fast falling "pew" with a metallic ping.
